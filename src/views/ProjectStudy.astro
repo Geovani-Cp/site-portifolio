@@ -1,0 +1,15 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import CaseStudyLayout from '../layouts/CaseStudyLayout.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { Content, headings } = await render(project);
+---
+
+<CaseStudyLayout project={project.data} {headings}>
+  <Content />
+</CaseStudyLayout>

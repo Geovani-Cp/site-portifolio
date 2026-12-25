@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getPageUrl } from '../i18n/routes';
+import ArticleMeta from './ArticleMeta.astro';
+
+interface Props {
+  article: CollectionEntry<'articles'>['data'];
+}
+
+const { article } = Astro.props;
+---
+
+<article class="border-b border-border py-5">
+  <ArticleMeta locale={article.locale} category={article.category} publishedAt={article.publishedAt} />
+  <h3 class="mt-2 text-xl font-semibold leading-snug">
+    <a class="underline decoration-control underline-offset-4 hover:text-accent" href={getPageUrl(article.locale, 'articles', article.slug)}>
+      {article.title}
+    </a>
+  </h3>
+  <p class="mt-2 text-muted">{article.summary}</p>
+</article>

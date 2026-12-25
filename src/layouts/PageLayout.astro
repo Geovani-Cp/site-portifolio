@@ -1,0 +1,39 @@
+---
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { profile } from '../data/profile';
+import type { Locale } from '../i18n/config';
+import { messages } from '../i18n/messages';
+import type { AlternateUrls, PageKind } from '../i18n/routes';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  back: { href: string; label: string };
+  locale: Locale;
+  alternates: AlternateUrls;
+  page: PageKind;
+  type?: 'website' | 'article';
+}
+
+const { title, description, back, locale, alternates, page, type } = Astro.props;
+---
+
+<BaseLayout title={`${title} — ${profile.name}`} {description} {locale} {alternates} {type}>
+  <div class="mx-auto max-w-3xl px-6 py-8 sm:px-10 sm:py-12">
+    <header class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border pb-4">
+      <a href={back.href} class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline underline-offset-4">
+        <span aria-hidden="true">←</span> {back.label}
+      </a>
+      <div class="flex flex-wrap items-start gap-x-3">
+        <LanguageSwitcher {locale} {alternates} {page} />
+        <ThemeToggle label={messages[locale].theme.light} />
+      </div>
+    </header>
+
+    <main id="conteudo" tabindex="-1" class="min-w-0 scroll-mt-8 pt-8 sm:pt-12">
+      <slot />
+    </main>
+  </div>
+</BaseLayout>

@@ -1,0 +1,46 @@
+---
+import { locales, type Locale } from '../i18n/config';
+import { messages } from '../i18n/messages';
+import { getPageUrl, type AlternateUrls, type PageKind } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+  alternates: AlternateUrls;
+  page: PageKind;
+}
+
+const { locale, alternates, page } = Astro.props;
+const labels = {
+  'pt-BR': { short: 'PT', name: 'Português (Brasil)' },
+  en: { short: 'EN', name: 'English' },
+};
+const missingTranslation = locales.some((language) => !alternates[language]);
+const copy = messages[locale].navigation;
+---
+
+<nav aria-label={copy.language}>
+  <ul class="flex items-center gap-1 font-mono text-sm">
+    {locales.map((language) => language === locale ? (
+      <li>
+        <span aria-current="true" lang={language} class="px-2 font-semibold text-text underline underline-offset-4">
+          <span aria-hidden="true">{labels[language].short}</span>
+          <span class="sr-only">{labels[language].name}</span>
+        </span>
+      </li>
+    ) : (
+      <li>
+        <a
+          href={alternates[language] ?? getPageUrl(language, page)}
+          hreflang={language}
+          lang={language}
+          aria-describedby={alternates[language] ? undefined : 'translation-unavailable'}
+          class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-control text-accent underline underline-offset-4 hover:bg-surface"
+        >
+          <span aria-hidden="true">{labels[language].short}</span>
+          <span class="sr-only">{labels[language].name}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  {missingTranslation && <p id="translation-unavailable" class="mt-1 max-w-[40ch] text-sm text-muted">{copy.translationUnavailable}</p>}
+</nav>

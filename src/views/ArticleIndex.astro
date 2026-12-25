@@ -1,0 +1,39 @@
+---
+import ArticleCard from '../components/ArticleCard.astro';
+import type { Locale } from '../i18n/config';
+import { messages } from '../i18n/messages';
+import { getIndexAlternates, getPageUrl } from '../i18n/routes';
+import PageLayout from '../layouts/PageLayout.astro';
+import { getPublishedArticles } from '../utils/articles';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = messages[locale];
+const articles = await getPublishedArticles(locale);
+---
+
+<PageLayout
+  title={copy.articles.title}
+  description={copy.articles.description}
+  back={{ href: getPageUrl(locale, 'home'), label: copy.navigation.home }}
+  {locale}
+  alternates={getIndexAlternates('articles')}
+  page="articles"
+>
+  <h1 class="text-display font-semibold tracking-tight">{copy.articles.title}</h1>
+  <p class="mt-4 text-lg text-muted">{copy.articles.introduction}</p>
+
+  {articles.length > 0 ? (
+    <section class="mt-8" aria-labelledby="publicacoes-titulo">
+      <h2 id="publicacoes-titulo" class="sr-only">{copy.articles.publications}</h2>
+      <ul class="border-t border-border">
+        {articles.map(({ data }) => <li><ArticleCard article={data} /></li>)}
+      </ul>
+    </section>
+  ) : (
+    <p class="mt-8 rounded-panel border border-border bg-surface p-5 text-muted">{copy.articles.empty}</p>
+  )}
+</PageLayout>

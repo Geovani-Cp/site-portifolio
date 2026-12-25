@@ -1,0 +1,12 @@
+---
+import { getContentPaths } from '../../../utils/content';
+import ProjectStudy from '../../../views/ProjectStudy.astro';
+
+export async function getStaticPaths() {
+  return getContentPaths('projects', 'en');
+}
+
+const { entry } = Astro.props;
+---
+
+<ProjectStudy project={entry} />

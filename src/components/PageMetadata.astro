@@ -1,0 +1,47 @@
+---
+import { profile } from '../data/profile';
+import { locales, type Locale } from '../i18n/config';
+import type { AlternateUrls } from '../i18n/routes';
+
+interface Props {
+  title: string;
+  description?: string;
+  locale: Locale;
+  alternates: AlternateUrls;
+  type: 'website' | 'article';
+}
+
+const { title, description, locale, alternates, type } = Astro.props;
+const ogLocales = { 'pt-BR': 'pt_BR', en: 'en_US' };
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const socialImage = Astro.site ? new URL(`${base}/images/social-preview.png`, Astro.site) : undefined;
+---
+
+<title>{title}</title>
+<link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+{description && <meta name="description" content={description} />}
+{canonical && <link rel="canonical" href={canonical.href} />}
+{Astro.site && locales.map((language) => {
+  const href = alternates[language];
+  return href && <link rel="alternate" hreflang={language} href={new URL(href, Astro.site).href} />;
+})}
+
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:site_name" content={profile.name} />
+<meta property="og:locale" content={ogLocales[locale]} />
+{description && <meta property="og:description" content={description} />}
+{canonical && <meta property="og:url" content={canonical.href} />}
+{socialImage && (
+  <>
+    <meta property="og:image" content={socialImage.href} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={profile.name} />
+  </>
+)}
+{locales.filter((language) => language !== locale && alternates[language]).map((language) => (
+  <meta property="og:locale:alternate" content={ogLocales[language]} />
+))}

@@ -1,0 +1,83 @@
+.reading-prose {
+  overflow-wrap: anywhere;
+  color: var(--color-muted);
+}
+
+.reading-prose > * + * {
+  margin-block-start: 1rem;
+}
+
+.reading-prose :where(h2, h3, h4) {
+  margin-block-start: 2.5rem;
+  color: var(--color-text);
+  font-weight: 600;
+  line-height: 1.25;
+  scroll-margin-block-start: 2rem;
+}
+
+.reading-prose h2 {
+  font-size: 1.5rem;
+}
+
+.reading-prose h3 {
+  font-size: 1.125rem;
+}
+
+.reading-prose a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.reading-prose :where(strong, th) {
+  color: var(--color-text);
+}
+
+.reading-prose :where(ul, ol) {
+  padding-inline-start: 1.5rem;
+}
+
+.reading-prose ul {
+  list-style: disc;
+}
+
+.reading-prose ol {
+  list-style: decimal;
+}
+
+.reading-prose li + li {
+  margin-block-start: 0.25rem;
+}
+
+.reading-prose table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.reading-prose :where(th, td) {
+  padding: 0.5rem 0.25rem;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.reading-prose pre {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  padding: 1rem;
+  font-size: 0.875rem;
+  overflow-wrap: normal;
+}
+
+.reading-prose .katex {
+  display: inline-block;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+.reading-prose .katex:has(> math[display="block"]) {
+  display: block;
+  padding-block: 0.5rem;
+}

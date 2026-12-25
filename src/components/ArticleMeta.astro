@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Article = CollectionEntry<'articles'>['data'];
+type Props = Pick<Article, 'locale' | 'category' | 'publishedAt'>;
+
+const { locale, category, publishedAt } = Astro.props;
+const dateLabel = publishedAt && new Intl.DateTimeFormat(locale, {
+  dateStyle: 'medium',
+  timeZone: 'UTC',
+}).format(new Date(publishedAt));
+---
+
+<p class="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-sm text-muted">
+  {publishedAt && <time datetime={publishedAt}>{dateLabel}</time>}
+  {category && <span>{category}</span>}
+</p>

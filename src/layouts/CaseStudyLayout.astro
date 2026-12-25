@@ -1,0 +1,78 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import DataFigure from '../components/DataFigure.astro';
+import Tag from '../components/Tag.astro';
+import { messages } from '../i18n/messages';
+import { getPageUrl } from '../i18n/routes';
+import { getEntryAlternates } from '../utils/content';
+import '../styles/prose.css';
+import PageLayout from './PageLayout.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>['data'];
+  headings: readonly { depth: number; slug: string; text: string }[];
+}
+
+const { project, headings } = Astro.props;
+const sections = headings.filter(({ depth }) => depth === 2);
+const inDevelopment = project.status === 'in-development';
+const { locale, translationKey } = project;
+const copy = messages[locale].projects;
+const alternates = await getEntryAlternates('projects', translationKey);
+---
+
+<PageLayout
+  title={project.title}
+  description={project.summary}
+  back={{ href: getPageUrl(locale, 'projects'), label: copy.all }}
+  {locale}
+  {alternates}
+  page="projects"
+  type="article"
+>
+  <article>
+    <header>
+      <p class="font-mono text-sm text-accent">{project.area}</p>
+      <h1 class="mt-3 text-display font-semibold tracking-tight">{project.title}</h1>
+      <div class="mt-4 flex flex-wrap items-baseline gap-3">
+        <h2 class="font-mono text-sm text-muted">{copy.summary}</h2>
+        {inDevelopment && <Tag>{copy.inDevelopment}</Tag>}
+      </div>
+      <p class="mt-2 text-lg text-muted">{project.summary}</p>
+      {inDevelopment && <p class="mt-4 font-mono text-sm text-muted">{copy.plannedTechnologies}</p>}
+      <ul aria-label={inDevelopment ? copy.plannedTechnologies : copy.technologies} class="mt-3 flex flex-wrap gap-2">
+        {project.technologies.map((technology) => <li><Tag>{technology}</Tag></li>)}
+      </ul>
+    </header>
+
+    {project.figure && <DataFigure figure={project.figure} locale={project.locale} />}
+
+    {sections.length > 0 && (
+      <details class="mt-8 rounded-control border border-border">
+        <summary class="min-h-11 cursor-pointer content-center rounded-control px-4 py-2 text-sm font-medium">{copy.contents}</summary>
+        <nav aria-label={copy.contentsLabel} class="px-4 pb-3">
+          <ul class="space-y-1">
+            {project.figure && (
+              <li><a href="#visualizacoes" class="inline-flex min-h-8 items-center text-sm text-accent underline underline-offset-4">{copy.featuredFigure}</a></li>
+            )}
+            {sections.map(({ slug, text }) => (
+              <li><a href={`#${slug}`} class="inline-flex min-h-8 items-center text-sm text-accent underline underline-offset-4">{text}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </details>
+    )}
+
+    <div class="reading-prose mt-8">
+      <slot />
+    </div>
+
+    {project.repository && (
+      <footer class="mt-10 border-t border-border pt-4">
+        <a href={project.repository} class="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+          {copy.githubRepository}
+        </a>
+      </footer>
+    )}
+  </article>
+</PageLayout>

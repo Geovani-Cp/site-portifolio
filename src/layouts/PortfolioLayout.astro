@@ -1,0 +1,29 @@
+---
+import ProfileSidebar from '../components/ProfileSidebar.astro';
+import type { Locale } from '../i18n/config';
+import { getIndexAlternates } from '../i18n/routes';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  sections: ReadonlyArray<{ id: string; title: string }>;
+  locale: Locale;
+}
+
+const { title, description, sections, locale } = Astro.props;
+const alternates = getIndexAlternates('home');
+---
+
+<BaseLayout {title} {description} {locale} {alternates}>
+  <div
+    class="mx-auto grid max-w-6xl gap-12 px-6 py-10 sm:px-10 sidebar:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] sidebar:gap-12 sidebar:py-16"
+  >
+    <ProfileSidebar {sections} {locale} {alternates} />
+    <main id="conteudo" tabindex="-1" class="min-w-0 scroll-mt-8">
+      <div class="max-w-[70ch]">
+        <slot />
+      </div>
+    </main>
+  </div>
+</BaseLayout>

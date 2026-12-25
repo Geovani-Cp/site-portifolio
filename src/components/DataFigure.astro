@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../i18n/config';
+import { messages } from '../i18n/messages';
+
+interface Props {
+  figure: NonNullable<CollectionEntry<'projects'>['data']['figure']>;
+  locale: Locale;
+}
+
+const { figure, locale } = Astro.props;
+const isPercent = figure.format === 'percent';
+const formatter = new Intl.NumberFormat(locale, {
+  style: figure.format,
+  minimumFractionDigits: isPercent ? 2 : 4,
+  maximumFractionDigits: isPercent ? 2 : 4,
+});
+---
+
+<figure id="visualizacoes" class="mt-8 scroll-mt-8 rounded-panel border border-border bg-surface p-5 sm:p-6">
+  <figcaption class="text-lg font-semibold">{figure.title}</figcaption>
+  <p class="mt-2 text-sm text-muted">{figure.caption}</p>
+  <ul class="mt-5 space-y-4">
+    {figure.values.map(({ label, value }) => (
+      <li>
+        <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm">
+          <span>{label}</span>
+          <span class="font-mono">{formatter.format(value)}</span>
+        </div>
+        <div aria-hidden="true" class="mt-2 h-2 overflow-hidden rounded-full bg-border">
+          <div class="h-full rounded-full bg-accent" style={`width: ${value * 100}%`}></div>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <a href={figure.source} class="mt-4 inline-flex min-h-11 items-center text-sm text-accent underline underline-offset-4">
+    {messages[locale].projects.figureSource}
+  </a>
+</figure>

@@ -1,0 +1,41 @@
+---
+import ProjectCard from '../components/ProjectCard.astro';
+import ProjectFilter from '../components/ProjectFilter.astro';
+import type { Locale } from '../i18n/config';
+import { messages } from '../i18n/messages';
+import { getIndexAlternates, getPageUrl } from '../i18n/routes';
+import PageLayout from '../layouts/PageLayout.astro';
+import { getPublishedProjects } from '../utils/projects';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = messages[locale];
+const projects = await getPublishedProjects(locale);
+const areas = [...new Set(projects.map(({ data }) => data.area))].sort((a, b) => a.localeCompare(b, locale));
+---
+
+<PageLayout
+  title={copy.projects.title}
+  description={copy.projects.description}
+  back={{ href: getPageUrl(locale, 'home'), label: copy.navigation.home }}
+  {locale}
+  alternates={getIndexAlternates('projects')}
+  page="projects"
+>
+  <h1 class="text-display font-semibold tracking-tight">{copy.projects.title}</h1>
+  <p class="mt-4 max-w-[65ch] text-lg text-muted">
+    {copy.projects.introduction}
+  </p>
+
+  <section class="mt-8" aria-labelledby="catalogo-titulo">
+    <h2 id="catalogo-titulo" class="sr-only">{copy.projects.catalogue}</h2>
+    <ProjectFilter {areas} {locale}>
+      <ul class="space-y-4">
+        {projects.map(({ data }) => <li data-project-area={data.area}><ProjectCard project={data} /></li>)}
+      </ul>
+    </ProjectFilter>
+  </section>
+</PageLayout>

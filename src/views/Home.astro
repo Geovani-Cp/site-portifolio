@@ -1,0 +1,112 @@
+---
+import ArticleCard from '../components/ArticleCard.astro';
+import PortfolioSection from '../components/PortfolioSection.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getFeaturedProjects } from '../data/featured-projects';
+import { profile } from '../data/profile';
+import type { Locale } from '../i18n/config';
+import { messages } from '../i18n/messages';
+import { getPageUrl } from '../i18n/routes';
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import { getPublishedArticles } from '../utils/articles';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = messages[locale];
+const home = copy.home;
+const [featuredProjects, articles] = await Promise.all([getFeaturedProjects(locale), getPublishedArticles(locale)]);
+const recentArticles = articles.slice(0, 3);
+const sections = {
+  about: home.about,
+  projects: home.projects,
+  education: home.education,
+  skills: home.skills,
+  articles: { id: home.articlesId, title: copy.articles.recent },
+  contact: home.contact,
+};
+const navigationSections = Object.values(sections).filter(({ id }) =>
+  id !== sections.articles.id || recentArticles.length > 0,
+);
+---
+
+<PortfolioLayout
+  title={`${profile.name} — ${copy.profile.title}`}
+  description={home.description}
+  sections={navigationSections}
+  {locale}
+>
+  <div class="space-y-16 sidebar:space-y-20">
+    <PortfolioSection {...sections.about}>
+      <p class="text-lg text-text">
+        {home.aboutLead}
+      </p>
+      <p class="mt-4 text-muted">
+        {home.aboutBody}
+      </p>
+    </PortfolioSection>
+
+    <PortfolioSection {...sections.projects}>
+      <ul class="space-y-4">
+        {featuredProjects.map(({ data }) => <li><ProjectCard project={data} /></li>)}
+      </ul>
+      <a href={getPageUrl(locale, 'projects')} class="mt-4 inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+        {copy.projects.viewAll}
+      </a>
+    </PortfolioSection>
+
+    <PortfolioSection {...sections.education}>
+      <ul class="divide-y divide-border border-y border-border">
+        <li class="py-4">
+          <h3 class="font-semibold">{home.statistics}</h3>
+          <p class="mt-1 text-muted">{home.university}</p>
+        </li>
+        <li class="py-4">
+          <h3 class="font-semibold">{home.systems}</h3>
+        </li>
+      </ul>
+    </PortfolioSection>
+
+    <PortfolioSection {...sections.skills}>
+      <p class="text-muted">{home.skillsLead}</p>
+      <dl class="mt-5 space-y-5">
+        <div>
+          <dt class="font-semibold">{home.analysisTitle}</dt>
+          <dd class="mt-1 text-muted">
+            {home.analysisText}
+            <a href="#varejo-mt" class="text-accent underline underline-offset-4">{home.analysisLink}</a>
+          </dd>
+        </div>
+        <div>
+          <dt class="font-semibold">{home.modelingTitle}</dt>
+          <dd class="mt-1 text-muted">
+            {home.modelingText}
+            <a href="#predicao-aprovacao" class="text-accent underline underline-offset-4">{home.modelingLink}</a>
+          </dd>
+        </div>
+      </dl>
+    </PortfolioSection>
+
+    {recentArticles.length > 0 && (
+      <PortfolioSection {...sections.articles}>
+        <ul class="border-t border-border">
+          {recentArticles.map(({ data }) => <li><ArticleCard article={data} /></li>)}
+        </ul>
+        <a href={getPageUrl(locale, 'articles')} class="mt-4 inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+          {copy.articles.viewAll}
+        </a>
+      </PortfolioSection>
+    )}
+
+    <PortfolioSection {...sections.contact}>
+      <p class="text-muted">
+        {home.contactBody}
+      </p>
+      <a href={profile.githubUrl} class="mt-3 inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+        {home.contactLink}
+      </a>
+    </PortfolioSection>
+  </div>
+</PortfolioLayout>

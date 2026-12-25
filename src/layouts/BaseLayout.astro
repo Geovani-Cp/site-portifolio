@@ -1,0 +1,77 @@
+---
+import PageMetadata from '../components/PageMetadata.astro';
+import geistUrl from '../assets/fonts/geist-latin-wght-normal.woff2?url';
+import type { Locale } from '../i18n/config';
+import { messages } from '../i18n/messages';
+import type { AlternateUrls } from '../i18n/routes';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  locale: Locale;
+  alternates: AlternateUrls;
+  type?: 'website' | 'article';
+}
+
+const { title, description, locale, alternates, type = 'website' } = Astro.props;
+---
+
+<!doctype html>
+<html lang={locale} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={geistUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+    <PageMetadata {title} {description} {locale} {alternates} {type} />
+    <script is:inline>
+      const storageKey = 'portfolio-theme';
+      const root = document.documentElement;
+
+      // Apply a saved theme before the body is rendered.
+      try {
+        const savedTheme = localStorage.getItem(storageKey);
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          root.dataset.theme = savedTheme;
+        }
+      } catch {
+        // The initial theme stays available when storage is blocked.
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const toggles = document.querySelectorAll('[data-theme-toggle]');
+
+        function updateTheme(theme) {
+          root.dataset.theme = theme;
+          for (const toggle of toggles) {
+            toggle.setAttribute('aria-pressed', String(theme === 'light'));
+            toggle.setAttribute('data-theme-ready', '');
+          }
+        }
+
+        updateTheme(root.dataset.theme);
+
+        for (const toggle of toggles) {
+          toggle.addEventListener('click', () => {
+            const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+            updateTheme(theme);
+            try {
+              localStorage.setItem(storageKey, theme);
+            } catch {
+              // The selected theme remains active on the current page.
+            }
+          });
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <a
+      href="#conteudo"
+      class="sr-only rounded-control bg-surface px-4 py-2 text-text focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-10"
+    >
+      {messages[locale].navigation.skipToContent}
+    </a>
+    <slot />
+  </body>
+</html>

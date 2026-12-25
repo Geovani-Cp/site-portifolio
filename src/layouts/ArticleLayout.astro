@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ArticleMeta from '../components/ArticleMeta.astro';
+import { messages } from '../i18n/messages';
+import { getPageUrl } from '../i18n/routes';
+import { getEntryAlternates } from '../utils/content';
+import '../styles/prose.css';
+import PageLayout from './PageLayout.astro';
+
+interface Props {
+  article: CollectionEntry<'articles'>['data'];
+}
+
+const { article } = Astro.props;
+const { locale, translationKey } = article;
+const alternates = await getEntryAlternates('articles', translationKey);
+---
+
+<PageLayout
+  title={article.title}
+  description={article.summary}
+  back={{ href: getPageUrl(locale, 'articles'), label: messages[locale].articles.all }}
+  {locale}
+  {alternates}
+  page="articles"
+  type="article"
+>
+  <article>
+    <header>
+      <ArticleMeta locale={article.locale} category={article.category} publishedAt={article.publishedAt} />
+      <h1 class="mt-3 text-display font-semibold tracking-tight">{article.title}</h1>
+      <p class="mt-4 text-lg text-muted">{article.summary}</p>
+    </header>
+    <div class="reading-prose mt-8">
+      <slot />
+    </div>
+  </article>
+</PageLayout>

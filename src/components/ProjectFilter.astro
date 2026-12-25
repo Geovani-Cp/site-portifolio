@@ -1,0 +1,52 @@
+---
+import type { Locale } from '../i18n/config';
+import { messages } from '../i18n/messages';
+
+interface Props {
+  areas: readonly string[];
+  locale: Locale;
+}
+
+const { areas, locale } = Astro.props;
+const copy = messages[locale].projects;
+---
+
+<div data-project-catalogue data-singular={copy.singular} data-plural={copy.plural}>
+  <div data-project-controls hidden class="mb-6">
+    <label for="project-area" class="block text-sm font-medium">{copy.filter}</label>
+    <select
+      id="project-area"
+      class="mt-2 min-h-11 max-w-full rounded-control border border-control bg-surface px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus"
+    >
+      <option value="">{copy.allAreas}</option>
+      {areas.map((area) => <option value={area}>{area}</option>)}
+    </select>
+    <p data-project-count role="status" class="mt-3 text-sm text-muted"></p>
+  </div>
+  <slot />
+</div>
+
+<script>
+  const catalogue = document.querySelector<HTMLElement>('[data-project-catalogue]');
+  const select = catalogue?.querySelector<HTMLSelectElement>('select');
+  const controls = catalogue?.querySelector<HTMLElement>('[data-project-controls]');
+  const count = catalogue?.querySelector('[data-project-count]');
+  const projects = catalogue?.querySelectorAll<HTMLElement>('[data-project-area]');
+
+  if (catalogue && select && controls && count && projects && select.options.length > 2) {
+    const { singular, plural } = catalogue.dataset;
+    const applyFilter = () => {
+      let visible = 0;
+      for (const project of projects) {
+        project.hidden = Boolean(select.value) && project.dataset.projectArea !== select.value;
+        if (!project.hidden) visible += 1;
+      }
+      count.textContent = `${visible} ${visible === 1 ? singular : plural}`;
+    };
+
+    applyFilter();
+    controls.hidden = false;
+    select.addEventListener('change', applyFilter);
+    window.addEventListener('pageshow', applyFilter);
+  }
+</script>

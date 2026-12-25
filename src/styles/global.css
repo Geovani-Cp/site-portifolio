@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Geist Sans";
+  src: url("../assets/fonts/geist-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@theme static {
+  --font-sans: "Geist Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --text-display: clamp(2rem, 1.6rem + 2vw, 3.5rem);
+  --text-display--line-height: 1.1;
+  --spacing: 0.25rem;
+  --breakpoint-sidebar: 56rem;
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+
+  --color-bg: #09090b;
+  --color-surface: #111113;
+  --color-border: #27272a;
+  --color-text: #fafafa;
+  --color-muted: #a1a1aa;
+  --color-accent: #5eead4;
+  --color-primary: #14b8a6;
+  --color-on-primary: #09090b;
+  --color-focus: #5eead4;
+  --color-control: #71717a;
+}
+
+:root {
+  color-scheme: dark;
+  --duration-interaction: 180ms;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-border: #e4e4e7;
+  --color-text: #18181b;
+  --color-muted: #71717a;
+  --color-accent: #0f766e;
+  --color-primary: #0f766e;
+  --color-on-primary: #ffffff;
+  --color-focus: #0f766e;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  :where(a, button, summary):focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}

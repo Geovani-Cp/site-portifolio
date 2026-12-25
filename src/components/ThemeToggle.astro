@@ -1,0 +1,58 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<Button data-theme-toggle aria-pressed="false">
+  <span
+    aria-hidden="true"
+    class="theme-switch relative h-5 w-9 shrink-0 rounded-full border border-control"
+  ></span>
+  {label}
+</Button>
+
+<style>
+  :global([data-theme-toggle]:not([data-theme-ready])) {
+    visibility: hidden;
+  }
+
+  .theme-switch::before {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0.1875rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background-color: var(--color-control);
+    content: "";
+    transform: translateY(-50%);
+  }
+
+  :global([data-theme-toggle][aria-pressed="true"]) .theme-switch {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+  }
+
+  :global([data-theme-toggle][aria-pressed="true"]) .theme-switch::before {
+    inset-inline-start: 1.125rem;
+    background-color: var(--color-on-primary);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .theme-switch::before {
+      transition: inset-inline-start var(--duration-interaction) ease;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .theme-switch,
+    .theme-switch::before {
+      border: 1px solid ButtonText;
+    }
+  }
+</style>

@@ -1,0 +1,12 @@
+---
+import { getContentPaths } from '../../../utils/content';
+import ArticleDetail from '../../../views/ArticleDetail.astro';
+
+export async function getStaticPaths() {
+  return getContentPaths('articles', 'en');
+}
+
+const { entry } = Astro.props;
+---
+
+<ArticleDetail article={entry} />
