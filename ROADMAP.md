@@ -13,7 +13,7 @@ Cada fase termina com uma revisão dos entregáveis e aguarda aprovação antes 
 | 6 — Artigos | Aprovada | Coleção, listagem e páginas em Markdown/MDX, com tabelas, fórmulas e código. | Build renderiza amostras com fórmulas e código; apenas conteúdo aprovado aparece no site. |
 | 7 — Internacionalização | Aprovada | Ativar navegação PT/EN e publicar traduções disponíveis. | Validar links recíprocos, idioma do documento, URLs alternativas e comportamento quando não há tradução. |
 | 8 — Qualidade | Aprovada | Revisar WCAG 2.2 AA, SEO e desempenho; rodar testes em prévia estática. | Verificar teclado, leitor de tela, zoom, contraste, movimento reduzido e links; medir Lighthouse mobile/desktop nas páginas principais, com meta acima de 95 nas quatro categorias. |
-| 9 — Deploy | Configuração validada; publicação pendente | GitHub Actions, GitHub Pages e README de atualização do conteúdo. | Validar em produção URLs profundas, assets, metadados e sitemap; realizar push e publicação apenas com autorização. |
+| 9 — Deploy | Publicado e validado | GitHub Actions, GitHub Pages e README de atualização do conteúdo. | Validar em produção URLs profundas, assets, metadados e sitemap; realizar push e publicação apenas com autorização. |
 
 ## Registro da Fase 0
 
@@ -94,7 +94,8 @@ LCP máximo da amostra: 0,83 s no mobile e 0,22 s no desktop, com CLS 0 nas dez 
 - `.github/workflows/pages.yml` prepara a publicação manual na branch padrão. Ele usa o Node de `.nvmrc`, `npm ci`, checagem de tipos, build estático e o ambiente `github-pages`. As ações oficiais foram fixadas por commit. Somente o job de publicação tem permissões de escrita no Pages.
 - `PAGES_SITE` e `PAGES_BASE` recebem a origem e o subcaminho de `actions/configure-pages`; a configuração também funciona localmente sem essas variáveis. O [README](README.md) descreve atualização de conteúdo, validação e operação do workflow.
 - O workflow passou no `actionlint` `1.7.12`. Em uma cópia isolada, instalação pelo lockfile e checagem passaram; os builds para raiz e subcaminho geraram 14 páginas cada, com canonical, `hreflang`, sitemap, fontes e imagens válidos. O Chromium confirmou navegação PT/EN, carregamento de página profunda e assets em ambos os formatos.
-- Repositório público [Geovani-Cp/site-portifolio](https://github.com/Geovani-Cp/site-portifolio) confirmado, com branch padrão `main`. Envio e publicação autorizados, acesso Git por SSH verificado. Falta confirmar a execução manual do workflow e validar as URLs no GitHub Pages.
+- Repositório público [Geovani-Cp/site-portifolio](https://github.com/Geovani-Cp/site-portifolio) confirmado, com branch padrão `main`. Envio e publicação autorizados, acesso Git por SSH verificado.
+- [Publicação inicial](https://github.com/Geovani-Cp/site-portifolio/actions/runs/51851370315) concluída com sucesso para `346cde3`. No [site público](https://geovani-cp.github.io/site-portifolio/), as 14 URLs do sitemap responderam HTTP 200, com canonical correto e referências `hreflang` PT/EN. Também foram verificados o índice do sitemap e cinco recursos, incluindo a imagem social e `robots.txt`.
 
 ### Executar localmente
 
