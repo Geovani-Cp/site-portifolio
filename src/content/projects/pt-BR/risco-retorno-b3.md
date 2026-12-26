@@ -35,6 +35,6 @@ Nas datas com dados para as quatro ações, o estudo calcula as correlações e 
 
 O relatório indica **volatilidade de 26,5% para a carteira**, abaixo da média individual de cerca de 39%, mas acima dos 23,7% de ITUB4. Assim, a resposta depende da referência escolhida.
 
-PETR4 teve o maior retorno logarítmico anualizado (38,1%), seguida por ITUB4 (22,7%) e VALE3 (4,7%). A perda de MGLU3 (−53,2%) reduziu a média dos quatro retornos para cerca de 3,1%.
+PETR4 teve o maior retorno logarítmico anualizado (38,1%), seguida por ITUB4 (22,7%) e VALE3 (4,7%). O retorno logarítmico anualizado de MGLU3 (−53,2%) reduziu a média dos quatro retornos para cerca de 3,1%.
 
 Essa média não equivale ao retorno composto de uma carteira real. O relatório não fixa as datas da janela de cinco anos, e a comparação histórica não garante o mesmo resultado em outros períodos.

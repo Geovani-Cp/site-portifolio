@@ -35,6 +35,6 @@ On dates with data for all four stocks, the study calculates correlations and us
 
 The report puts **portfolio volatility at 26.5%**, below the average individual volatility of about 39% but above ITUB4’s 23.7%. The answer therefore depends on the benchmark.
 
-PETR4 had the highest annualized log return (38.1%), followed by ITUB4 (22.7%) and VALE3 (4.7%). MGLU3’s loss (−53.2%) brought the average of the four returns down to about 3.1%.
+PETR4 had the highest annualized log return (38.1%), followed by ITUB4 (22.7%) and VALE3 (4.7%). MGLU3’s annualized log return (−53.2%) brought the average of the four returns down to about 3.1%.
 
 This average is not the compounded return of an actual portfolio. The report does not specify fixed dates for the five-year window, and the historical comparison does not guarantee similar results in other periods.
