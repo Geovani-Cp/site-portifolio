@@ -7,7 +7,7 @@ area: Inteligência Artificial
 summary: Assistente para consulta de informações econômicas e empresariais, com recuperação de informações combinada a modelos de linguagem.
 technologies: [RAG, LLM, Python, Recuperação de informações]
 status: in-development
-order: 4
+order: 5
 featured: true
 ---
 

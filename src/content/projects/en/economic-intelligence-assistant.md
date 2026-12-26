@@ -7,7 +7,7 @@ area: Artificial Intelligence
 summary: An assistant for querying economic and business information, combining information retrieval with language models.
 technologies: [RAG, LLM, Python, Information retrieval]
 status: in-development
-order: 4
+order: 5
 featured: true
 ---
 
