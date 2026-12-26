@@ -97,13 +97,9 @@ LCP máximo da amostra: 0,83 s no mobile e 0,22 s no desktop, com CLS 0 nas dez 
 - Repositório público [Geovani-Cp/site-portifolio](https://github.com/Geovani-Cp/site-portifolio) confirmado, com branch padrão `main`. Envio e publicação autorizados, acesso Git por SSH verificado.
 - [Publicação inicial](https://github.com/Geovani-Cp/site-portifolio/actions/runs/51851370315) concluída com sucesso para `346cde3`. No [site público](https://geovani-cp.github.io/site-portifolio/), as 14 URLs do sitemap responderam HTTP 200, com canonical correto e referências `hreflang` PT/EN. Também foram verificados o índice do sitemap e cinco recursos, incluindo a imagem social e `robots.txt`.
 
-### Executar localmente
+## 25/12/2026 — Prévia local após a publicação inicial
 
-Com o Node de `.nvmrc` ativo (por exemplo, via `nvm use` se a versão já estiver instalada):
-
-```bash
-npm ci
-npm run dev
-```
-
-Para validar a versão estática, usar `npm run check`, `npm run build` e `npm run preview`. Se a prévia for iniciada em segundo plano, encerrá-la com `npm run preview -- stop`.
+- `01622e0`: futebol passou de descrição de escopo a estudo nas rotas existentes. B3 entrou como quinto projeto em PT e EN. A publicação inicial da Fase 9 tinha quatro projetos e 14 URLs; a prévia tem cinco e 16.
+- Validações locais registradas: `npm run check` sem erros e build para `/site-portifolio`. No Chromium, foram verificadas todas as páginas a 320 e 1280 px, cinco cartões distintos nas duas homes e nos dois catálogos de projetos e os links de idioma de futebol e B3.
+- As [métricas dos estudos](docs/contexto-ia.md) foram consultadas, não reproduzidas. As auditorias da Fase 8 se referem às 14 páginas daquela fase.
+- Próximo passo: [revisar a prévia](docs/manutencao.md) e obter nova autorização antes de enviar ou publicar.

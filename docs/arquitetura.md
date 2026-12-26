@@ -1,4 +1,6 @@
-# Arquitetura proposta — Fase 0
+# Arquitetura do portfólio
+
+Os wireframes e a estrutura prevista registram a proposta inicial. Para identificar a versão publicada, veja o [contexto](contexto-ia.md); para validar mudanças, siga a [manutenção](manutencao.md).
 
 ## Direção visual
 
@@ -84,11 +86,10 @@ Usar o roteamento i18n do Astro: `pt-BR` padrão na raiz e `en` sob `/en/`, sem 
 | Página | PT-BR | EN |
 | --- | --- | --- |
 | Início | `/` | `/en/` |
-| Sobre | `/sobre/` | `/en/about/` |
 | Projetos e estudos | `/projetos/`, `/projetos/<slug>/` | `/en/projects/`, `/en/projects/<slug>/` |
 | Artigos | `/artigos/`, `/artigos/<slug>/` | `/en/articles/`, `/en/articles/<slug>/` |
-| Currículo | `/curriculo/` | `/en/resume/` |
-| Contato | `/contato/` | `/en/contact/` |
+
+Sobre e Contato são seções da home. Não há rota de currículo. As rotas individuais dependem de entradas fora de rascunho.
 
 O seletor PT/EN abre a página equivalente quando existir. Se faltar tradução publicada, uma nota visível informa que o link leva ao catálogo do outro idioma. Essas alternativas de navegação não entram nos `hreflang` da página. Na Fase 8, os metadados `hreflang` passaram a ser emitidos apenas quando `site` permite URLs absolutas. `getRelativeLocaleUrl()` preserva o `base` para todos os links de navegação.
 
@@ -104,7 +105,9 @@ Desde a Fase 5, os destaques, o catálogo e as páginas individuais leem a cole�
 
 O layout de estudo de caso prevê: resumo executivo, contexto, pergunta de pesquisa, objetivos, fonte dos dados, análise exploratória, metodologia, modelagem quando aplicável, resultados, visualizações, limitações, conclusões, próximos passos e link para o GitHub quando informado. O corpo Markdown/MDX guarda a narrativa; o sumário deriva dos títulos existentes. Seções sem evidência ficam ausentes ou marcadas como pendentes quando relevante, com status de desenvolvimento somente quando confirmado.
 
-`CaseStudyLayout` usa `PageLayout` com uma coluna de leitura, sumário derivado dos títulos Markdown e `DataFigure` opcional perto do resumo. O gráfico usa barras HTML decorativas e valores textuais visíveis, com legenda e link para a fonte fixada por commit; imagens originais podem ser consultadas nos repositórios. Essa implementação evita republicar arquivos sem licença confirmada e funciona sem JavaScript. Os projetos de futebol e do assistente econômico ainda aguardam dados e avaliação publicáveis; as tecnologias do assistente são planejadas.
+`CaseStudyLayout` usa `PageLayout` com uma coluna de leitura, sumário derivado dos títulos Markdown e `DataFigure` opcional perto do resumo. O gráfico usa barras HTML decorativas e valores textuais visíveis, com legenda e link para a fonte fixada por commit; imagens originais podem ser consultadas nos repositórios. Essa implementação evita republicar arquivos sem licença confirmada e funciona sem JavaScript.
+
+Os projetos aceitam apenas `.md`. [content.ts](../src/utils/content.ts) exclui rascunhos, gera rotas por `slug` e associa traduções por `translationKey`. [projects.ts](../src/utils/projects.ts) ordena por `order` e desempata pelo `slug`. A [seleção da home](../src/data/featured-projects.ts) filtra essa lista por `featured`; não há cadastro separado de cartões.
 
 Markdown cobre texto, tabelas, código e imagens. MDX incorpora componentes quando necessário, incluindo futuras explorações interativas que só carreguem JavaScript na página que as usa e ofereçam alternativa estática. Desde a Fase 6, Astro usa o mesmo processador Sätteri para Markdown e MDX, com `satteri-katex` gerando MathML no build. A opção de HTML bruto do processador converte o MathML em elementos durante a compilação MDX. Os arquivos de conteúdo são fontes editoriais confiáveis do repositório.
 
@@ -182,7 +185,7 @@ README.md
 ROADMAP.md
 ```
 
-Diretórios e arquivos surgem na fase em que ganham uso. Páginas de sobre, currículo e contato seguem as rotas da tabela.
+Consulte [src/pages/](../src/pages/) para conferir as rotas implementadas.
 
 ## Compatibilidade, riscos e validação
 
